@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH --job-name=matMulMPI
+#SBATCH --time=00:30:00
+#SBATCH --partition batch
+#SBATCH --nodes=2
+#SBATCH --ntasks=16
+
+module load openmpi/openmpi3-x86_64
+
+python3 experiment.py \
+  --launcher mpirun \
+  --exe ./matrix_mpi \
+  --sizes 200 400 800 1200 1600 2000 \
+  --procs 1 2 4 8 16 \
+  --repeats 3
